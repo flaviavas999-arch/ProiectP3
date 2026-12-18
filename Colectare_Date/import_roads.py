@@ -5,6 +5,7 @@ import pandas as pd
 from pathlib import Path
 import sys
 
+
 # ============================================================
 # PROJECT CONFIGURATION
 # ============================================================
@@ -37,6 +38,59 @@ def clean_value(value):
     return value
 
 
+def validate_input_files():
+    """Check that all required GeoJSON files exist."""
+
+    for file_path in (NODES_FILE, ROADS_FILE):
+
+        if not file_path.exists():
+            raise FileNotFoundError(
+                f"Required input file not found: {file_path}"
+            )
+
+
+def load_geodata(file_path, expected_geometry):
+    """Load and validate a GeoJSON dataset."""
+
+    data = gpd.read_file(file_path)
+
+    if data.empty:
+        raise ValueError(f"Dataset is empty: {file_path}")
+
+    if data.crs is None:
+        raise ValueError(f"Dataset has no CRS: {file_path}")
+
+    if data.crs.to_epsg() != 32634:
+        raise ValueError(
+            f"Unexpected CRS in {file_path}: {data.crs}"
+        )
+
+    if data.geometry.isna().any():
+        raise ValueError(
+            f"Dataset contains missing geometries: {file_path}"
+        )
+
+    if data.geometry.is_empty.any():
+        raise ValueError(
+            f"Dataset contains empty geometries: {file_path}"
+        )
+
+    if not data.geometry.is_valid.all():
+        raise ValueError(
+            f"Dataset contains invalid geometries: {file_path}"
+        )
+
+    geometry_types = set(data.geometry.geom_type)
+
+    if geometry_types != {expected_geometry}:
+        raise ValueError(
+            f"Unexpected geometry types in {file_path}: "
+            f"{geometry_types}"
+        )
+
+    return data
+
+
 # ============================================================
 # NODE IMPORT
 # ============================================================
@@ -45,12 +99,10 @@ def import_nodes(cursor):
 
     print("\nLoading road nodes...")
 
-    nodes = gpd.read_file(NODES_FILE)
-
-    if str(nodes.crs).upper() != TARGET_CRS:
-        raise ValueError(f"Unexpected node CRS: {nodes.crs}")
-
-    imported = 0
+    nodes = load_geodata(
+        NODES_FILE,
+        "Point"
+    )
 
     sql = """
         INSERT INTO road_nodes (
@@ -63,7 +115,8 @@ def import_nodes(cursor):
             %s, %s, %s,
             ST_GeomFromText(%s, 32634)
         )
-        ON CONFLICT (node_id) DO NOTHING;
+        ON CONFLICT (node_id) DO NOTHING
+        RETURNING node_id;
     """
 
     records = [
@@ -76,11 +129,18 @@ def import_nodes(cursor):
         for row in nodes.itertuples(index=False)
     ]
 
+    inserted = 0
+
     for start in range(0, len(records), BATCH_SIZE):
 
         batch = records[start:start + BATCH_SIZE]
 
-        cursor.executemany(sql, batch)
+        cursor.executemany(sql, batch, returning=True)
+
+        inserted += sum(
+            1 for result in cursor.results()
+            if result is not None
+        )
 
         print(
             f"Nodes processed: "
@@ -88,9 +148,7 @@ def import_nodes(cursor):
             f"/{len(records):,}"
         )
 
-    imported = cursor.rowcount
-
-    return imported, len(records)
+    return inserted, len(records)
 
 
 # ============================================================
@@ -101,10 +159,10 @@ def import_roads(cursor):
 
     print("\nLoading road edges...")
 
-    roads = gpd.read_file(ROADS_FILE)
-
-    if str(roads.crs).upper() != TARGET_CRS:
-        raise ValueError(f"Unexpected road CRS: {roads.crs}")
+    roads = load_geodata(
+        ROADS_FILE,
+        "LineString"
+    )
 
     sql = """
         INSERT INTO roads (
@@ -128,7 +186,8 @@ def import_roads(cursor):
             %s, %s, %s, %s, %s,
             ST_GeomFromText(%s, 32634)
         )
-        ON CONFLICT (u, v, key) DO NOTHING;
+        ON CONFLICT (u, v, key) DO NOTHING
+        RETURNING u;
     """
 
     records = [
@@ -151,11 +210,18 @@ def import_roads(cursor):
         for row in roads.itertuples(index=False)
     ]
 
+    inserted = 0
+
     for start in range(0, len(records), BATCH_SIZE):
 
         batch = records[start:start + BATCH_SIZE]
 
-        cursor.executemany(sql, batch)
+        cursor.executemany(sql, batch, returning=True)
+
+        inserted += sum(
+            1 for result in cursor.results()
+            if result is not None
+        )
 
         print(
             f"Roads processed: "
@@ -163,9 +229,7 @@ def import_roads(cursor):
             f"/{len(records):,}"
         )
 
-    imported = cursor.rowcount
-
-    return imported, len(records)
+    return inserted, len(records)
 
 
 # ============================================================
@@ -176,11 +240,13 @@ def main():
 
     print("Starting road network import...")
 
+    validate_input_files()
+
     with get_connection() as connection:
 
         with connection.cursor() as cursor:
 
-            # Import nodes first.
+            # Import nodes first to satisfy foreign keys.
             nodes_imported, nodes_processed = import_nodes(cursor)
 
             # Import roads after nodes.
@@ -197,9 +263,11 @@ def main():
 
     print(f"Nodes processed: {nodes_processed:,}")
     print(f"Nodes inserted: {nodes_imported:,}")
+    print(f"Nodes skipped: {nodes_processed - nodes_imported:,}")
 
     print(f"\nRoads processed: {roads_processed:,}")
     print(f"Roads inserted: {roads_imported:,}")
+    print(f"Roads skipped: {roads_processed - roads_imported:,}")
 
     print("\nDatabase totals:")
     print(f"Road nodes: {total_nodes:,}")

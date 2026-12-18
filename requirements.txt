@@ -1,0 +1,11 @@
+
+psycopg[binary]
+geopandas
+shapely
+pyproj
+pandas
+numpy
+osmnx
+networkx
+requests
+folium

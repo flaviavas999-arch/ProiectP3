@@ -30,8 +30,19 @@ transformer = Transformer.from_crs(
 
 def import_emergency_stations():
 
+    if not INPUT_FILE.exists():
+        raise FileNotFoundError(
+            f"Emergency services file not found: {INPUT_FILE}"
+        )
+
     with open(INPUT_FILE, "r", encoding="utf-8") as file:
         data = json.load(file)
+
+    if data.get("type") != "FeatureCollection":
+        raise ValueError("Invalid GeoJSON: expected FeatureCollection.")
+
+    if not isinstance(data.get("features"), list):
+        raise ValueError("Invalid GeoJSON: missing features list.")
 
     imported = 0
     skipped = 0

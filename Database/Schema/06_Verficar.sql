@@ -1,4 +1,2 @@
-SELECT category, COUNT(*)
-FROM critical_infrastructure
-GROUP BY category
-ORDER BY category;
+SELECT id, name
+FROM study_area;

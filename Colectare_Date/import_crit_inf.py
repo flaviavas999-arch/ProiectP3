@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 import json
+
 import numpy as np
 from shapely.geometry import shape
 from shapely import transform as shapely_transform
@@ -38,6 +39,9 @@ transformer = Transformer.from_crs(
 
 
 def project_geometry(geometry):
+    """
+    Transform geometry from EPSG:4326 to EPSG:32634.
+    """
 
     return shapely_transform(
         geometry,
@@ -49,10 +53,28 @@ def project_geometry(geometry):
         ),
         include_z=False
     )
+
+
+# ==================================================
+# PROJECTION TEST
+# ==================================================
+
 def test_projection():
+    """
+    Test coordinate transformation using the first
+    feature from the input GeoJSON.
+    """
+
+    if not INPUT_FILE.exists():
+        raise FileNotFoundError(
+            f"Input file not found: {INPUT_FILE}"
+        )
 
     with open(INPUT_FILE, "r", encoding="utf-8") as file:
         data = json.load(file)
+
+    if not data.get("features"):
+        raise ValueError("GeoJSON contains no features.")
 
     feature = data["features"][0]
 
@@ -66,110 +88,141 @@ def test_projection():
 
     print("Projection test successful!")
 
+
 # ==================================================
 # IMPORT FUNCTION
 # ==================================================
 
 def import_critical_infrastructure():
+    """
+    Import critical infrastructure into PostGIS.
+
+    Existing OSM objects are skipped.
+    Any invalid feature or SQL error aborts the
+    transaction, preventing partial imports.
+    """
 
     if not INPUT_FILE.exists():
-        print(f"Input file not found: {INPUT_FILE}")
-        return
+        raise FileNotFoundError(
+            f"Critical infrastructure file not found: {INPUT_FILE}"
+        )
 
     with open(INPUT_FILE, "r", encoding="utf-8") as file:
         data = json.load(file)
 
-    features = data.get("features", [])
+    # Validate GeoJSON structure
+    if data.get("type") != "FeatureCollection":
+        raise ValueError(
+            "Invalid GeoJSON: expected FeatureCollection."
+        )
+
+    features = data.get("features")
+
+    if not isinstance(features, list) or not features:
+        raise ValueError(
+            "GeoJSON contains no features."
+        )
 
     imported = 0
     skipped = 0
-    failed = 0
 
     geometry_counts = {}
     category_counts = {}
 
+    # Database transaction
     with get_connection() as connection:
 
         with connection.cursor() as cursor:
 
             for index, feature in enumerate(features, start=1):
 
-                try:
+                properties = feature["properties"]
 
-                    properties = feature["properties"]
+                # Validate required properties
+                required_fields = (
+                    "osm_id",
+                    "name",
+                    "category"
+                )
 
-                    # Convert GeoJSON geometry to Shapely
-                    geometry = shape(feature["geometry"])
-
-                    if geometry.is_empty or not geometry.is_valid:
-                        raise ValueError("Invalid or empty geometry")
-
-                    # Transform EPSG:4326 -> EPSG:32634
-                    projected_geometry = project_geometry(geometry)
-
-                    if projected_geometry.is_empty:
-                        raise ValueError("Projected geometry is empty")
-
-                    if not projected_geometry.is_valid:
-                        raise ValueError("Projected geometry is invalid")
-
-                    # Geometry type
-                    geometry_type = projected_geometry.geom_type
-
-                    # Insert into PostGIS
-                    cursor.execute("""
-                        INSERT INTO critical_infrastructure (
-                            osm_id,
-                            name,
-                            category,
-                            subcategory,
-                            operator,
-                            address,
-                            city,
-                            postcode,
-                            geom
-                        )
-                        VALUES (
-                            %s, %s, %s, %s, %s, %s, %s, %s,
-                            ST_SetSRID(ST_GeomFromText(%s), 32634)
-                        )
-                        ON CONFLICT (osm_id) DO NOTHING;
-                    """, (
-                        properties["osm_id"],
-                        properties["name"],
-                        properties["category"],
-                        properties["subcategory"],
-                        properties.get("operator"),
-                        properties.get("address"),
-                        properties.get("city"),
-                        properties.get("postcode"),
-                        projected_geometry.wkt
-                    ))
-
-                    if cursor.rowcount == 1:
-
-                        imported += 1
-
-                        geometry_counts[geometry_type] = (
-                            geometry_counts.get(geometry_type, 0) + 1
+                for field in required_fields:
+                    if not properties.get(field):
+                        raise ValueError(
+                            f"Feature {index}: missing required property '{field}'."
                         )
 
-                        category = properties["category"]
-
-                        category_counts[category] = (
-                            category_counts.get(category, 0) + 1
-                        )
-
-                    else:
-                        skipped += 1
-
-                except Exception as error:
-
-                    failed += 1
-
-                    print(
-                        f"Feature {index} failed: {error}"
+                if feature.get("geometry") is None:
+                    raise ValueError(
+                        f"Feature {index}: missing geometry."
                     )
+
+                # Convert GeoJSON geometry to Shapely
+                geometry = shape(feature["geometry"])
+
+                if geometry.is_empty or not geometry.is_valid:
+                    raise ValueError(
+                        f"Feature {index}: invalid or empty geometry."
+                    )
+
+                # Transform EPSG:4326 -> EPSG:32634
+                projected_geometry = project_geometry(geometry)
+
+                if (
+                    projected_geometry.is_empty
+                    or not projected_geometry.is_valid
+                ):
+                    raise ValueError(
+                        f"Feature {index}: invalid projected geometry."
+                    )
+
+                geometry_type = projected_geometry.geom_type
+
+                # Insert into PostGIS
+                cursor.execute("""
+                    INSERT INTO critical_infrastructure (
+                        osm_id,
+                        name,
+                        category,
+                        subcategory,
+                        operator,
+                        address,
+                        city,
+                        postcode,
+                        geom
+                    )
+                    VALUES (
+                        %s, %s, %s, %s, %s, %s, %s, %s,
+                        ST_SetSRID(ST_GeomFromText(%s), 32634)
+                    )
+                    ON CONFLICT (osm_id) DO NOTHING;
+                """, (
+                    str(properties["osm_id"]),
+                    properties["name"],
+                    properties["category"],
+                    properties.get("subcategory"),
+                    properties.get("operator"),
+                    properties.get("address"),
+                    properties.get("city"),
+                    properties.get("postcode"),
+                    projected_geometry.wkt
+                ))
+
+                if cursor.rowcount == 1:
+
+                    imported += 1
+
+                    geometry_counts[geometry_type] = (
+                        geometry_counts.get(geometry_type, 0) + 1
+                    )
+
+                    category = properties["category"]
+
+                    category_counts[category] = (
+                        category_counts.get(category, 0) + 1
+                    )
+
+                else:
+                    skipped += 1
 
     # ==================================================
     # IMPORT REPORT
@@ -180,7 +233,7 @@ def import_critical_infrastructure():
     print(f"Features processed: {len(features)}")
     print(f"New records imported: {imported}")
     print(f"Existing records skipped: {skipped}")
-    print(f"Failed records: {failed}")
+    print("Failed records: 0")
 
     print("\nGeometry distribution:")
 
@@ -200,5 +253,4 @@ def import_critical_infrastructure():
 # ==================================================
 
 if __name__ == "__main__":
-    test_projection()
     import_critical_infrastructure()

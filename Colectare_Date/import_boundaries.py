@@ -26,6 +26,11 @@ def project(geometry):
 
 def main():
 
+    if not INPUT.exists():
+        raise FileNotFoundError(
+            f"Boundary file not found: {INPUT}"
+        )
+
     admin = gpd.read_file(
         INPUT,
         layer="administrative_units"
@@ -35,6 +40,9 @@ def main():
         INPUT,
         layer="study_area"
     )
+
+    if admin.empty or area.empty:
+        raise ValueError("Boundary GeoPackage contains empty layers.")
 
     with get_connection() as connection:
         with connection.cursor() as cursor:
@@ -46,7 +54,11 @@ def main():
                 cursor.execute("""
                     INSERT INTO administrative_units
                         (osm_id, name, geom)
-                    VALUES (%s, %s, ST_GeomFromText(%s, 32634))
+                    VALUES (
+                        %s,
+                        %s,
+                        ST_GeomFromText(%s, 32634)
+                    )
                     ON CONFLICT (name)
                     DO UPDATE SET
                         osm_id = EXCLUDED.osm_id,
@@ -62,17 +74,25 @@ def main():
                 geom = project(row.geometry)
 
                 cursor.execute("""
-                    INSERT INTO study_area (name, geom)
-                    VALUES (%s, ST_GeomFromText(%s, 32634))
-                    ON CONFLICT DO NOTHING;
+                    INSERT INTO study_area
+                        (name, geom)
+                    VALUES (
+                        %s,
+                        ST_GeomFromText(%s, 32634)
+                    )
+                    ON CONFLICT (name)
+                    DO UPDATE SET
+                        geom = EXCLUDED.geom;
                 """, (
                     row["name"],
                     geom.wkt
                 ))
 
-    print("Administrative units:", len(admin))
-    print("Study area:", len(area))
-    print("Import completed.")
+    print("\n========== BOUNDARY IMPORT ==========")
+    print(f"Administrative units processed: {len(admin)}")
+    print(f"Study area processed: {len(area)}")
+    print("Import completed successfully.")
+    print("=====================================")
 
 
 if __name__ == "__main__":
