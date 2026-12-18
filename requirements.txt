@@ -1,0 +1,6 @@
+PyQt6>=6.6
+PyQt6-WebEngine>=6.6
+folium>=0.15
+geopandas>=0.14
+pandas>=2.0
+requests>=2.31
