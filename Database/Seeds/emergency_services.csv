@@ -1,0 +1,16 @@
+﻿osm_id,name,category,latitude,longitude,operator,emergency,healthcare,source
+way/24565502,Spitalul Clinic Județean de Urgență Pius Brînzeu,Hospital,45.7367742,21.2420337,Spitalul Clinic Județean de Urgență Pius Brînzeu,yes,hospital,OpenStreetMap
+way/110579924,Pompierii Militari,ISU,45.7634561,21.2437497,,,,OpenStreetMap
+way/194916509,Spitalul Clinic de Urgență pentru Copii Louis Țurcanu,Hospital,45.7536389,21.2221046,,yes,hospital,OpenStreetMap
+way/194942654,Clinica de Chirurgie și Ortopedie Pediatrică Dr. Trestianu Viorel,Hospital,45.7543236,21.2216312,,yes,hospital,OpenStreetMap
+way/195274060,Spitalul Municipal Clinicile Noi,Hospital,45.7594693,21.2265615,,yes,hospital,OpenStreetMap
+way/428627454,Spitalul Clinic de Boli Infecțioase și Pneumoftiziologie Dr. Victor Babeș,Hospital,45.7680853,21.2591209,Ministerului Sănătății,yes,hospital,OpenStreetMap
+way/428633670,Institutul de Boli Cardiovasculare,Hospital,45.7691679,21.2589768,Ministerul Sănătății,yes,hospital,OpenStreetMap
+way/472299660,Unnamed,ISU,45.7544707,21.2526196,,,,OpenStreetMap
+way/571303380,Sediul de Pompierii al Voluntarilor din Giarmata,ISU,45.8400718,21.316114,,,,OpenStreetMap
+way/926894538,Serviciul pregătire pentru Intervenție și Reziliența Comunităților (SPIRC),ISU,45.7155963,21.2343386,,,,OpenStreetMap
+way/1035354361,Pompieri Șag,ISU,45.6525517,21.1648568,,,,OpenStreetMap
+way/1069687471,Serviciul de ambulanță Timiș Stația 3 Nord,SAJ,45.7828382,21.2211395,,ambulance_station,,OpenStreetMap
+way/1537770685,Detașamentul 2 Pompieri,ISU,45.7407157,21.210396,,,,OpenStreetMap
+way/1539168405,Serviciul Județean de Ambulanță Timiș,SAJ,45.7358148,21.2405279,,ambulance_station,,OpenStreetMap
+relation/1404199,Spitalul Militar de Urgență Dr. Victor Popescu,Hospital,45.7569039,21.2254594,,yes,hospital,OpenStreetMap

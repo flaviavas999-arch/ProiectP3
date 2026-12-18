@@ -223,3 +223,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Project temporary data
+/cache/
+
+# Local VS Code settings
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+# Temporary project cache
+/cache/
+
+# Local VS Code configuration
+.vscode/

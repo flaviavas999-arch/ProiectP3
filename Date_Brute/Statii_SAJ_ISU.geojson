@@ -1,0 +1,684 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-12-17T20:54:38Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "relation/1404199",
+      "properties": {
+        "@id": "relation/1404199",
+        "addr:city": "Timișoara",
+        "addr:housenumber": "7",
+        "addr:postcode": "300079",
+        "addr:street": "Strada Gheorghe Lazăr",
+        "amenity": "hospital",
+        "building": "yes",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general",
+        "name": "Spitalul Militar de Urgență Dr. Victor Popescu",
+        "type": "multipolygon",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2254594,
+          45.7569039
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "relation/2617975",
+      "properties": {
+        "@id": "relation/2617975",
+        "addr:city": "Timișoara",
+        "addr:housenumber": "5",
+        "addr:street": "Strada Mărășești",
+        "amenity": "hospital",
+        "building": "yes",
+        "building:facade:colour": "#fde2bb",
+        "healthcare": "hospital",
+        "healthcare:speciality": "radiology",
+        "height": "15",
+        "name": "Clinica de radioterapie",
+        "roof:colour": "#e04b0c",
+        "roof:shape": "hipped",
+        "type": "multipolygon",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2253393,
+          45.7557238
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/24565502",
+      "properties": {
+        "@id": "way/24565502",
+        "addr:city": "Timișoara",
+        "addr:housenumber": "156",
+        "addr:postcode": "300723",
+        "addr:street": "Bulevardul Dr. Iosif Bulbucă (Liviu Rebreanu)",
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "Spitalul Clinic Județean de Urgență Pius Brînzeu",
+        "operator": "Spitalul Clinic Județean de Urgență Pius Brînzeu",
+        "website": "https://www.hosptm.ro/",
+        "wikidata": "Q59536357",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2420337,
+          45.7367742
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/110579924",
+      "properties": {
+        "@id": "way/110579924",
+        "addr:city": "Timișoara",
+        "addr:housenumber": "13",
+        "addr:postcode": "300126",
+        "addr:street": "Strada Înfrățirii",
+        "amenity": "fire_station",
+        "building": "yes",
+        "building:levels": "2",
+        "name": "Pompierii Militari",
+        "website": "https://www.isutimis.ro/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2437497,
+          45.7634561
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/153590578",
+      "properties": {
+        "@id": "way/153590578",
+        "addr:city": "Timișoara",
+        "addr:housenumber": "1",
+        "addr:street": "Strada Gării",
+        "amenity": "hospital",
+        "building": "yes",
+        "healthcare": "hospital",
+        "name": "Policlinica C.F.R.",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.207001,
+          45.7501682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/194655123",
+      "properties": {
+        "@id": "way/194655123",
+        "addr:city": "Timișoara",
+        "addr:street": "Scuarul Martir Radian Belici",
+        "amenity": "hospital",
+        "building": "yes",
+        "building:facade:colour": "#fde2bb",
+        "healthcare": "hospital",
+        "name": "Clinica de oftalmologie",
+        "roof:shape": "hipped",
+        "wikidata": "Q15117097",
+        "wikipedia": "ro:Spitalul Mizericordienilor din Timișoara",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2246332,
+          45.7554495
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/194916509",
+      "properties": {
+        "@id": "way/194916509",
+        "amenity": "hospital",
+        "check_date": "2025-11-01",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "Spitalul Clinic de Urgență pentru Copii Louis Țurcanu",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2221046,
+          45.7536389
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/194942654",
+      "properties": {
+        "@id": "way/194942654",
+        "amenity": "hospital",
+        "building": "yes",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "Clinica de Chirurgie și Ortopedie Pediatrică Dr. Trestianu Viorel",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2216312,
+          45.7543236
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/195274060",
+      "properties": {
+        "@id": "way/195274060",
+        "amenity": "hospital",
+        "check_date": "2025-05-10",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "Spitalul Municipal Clinicile Noi",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2265615,
+          45.7594693
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/269714014",
+      "properties": {
+        "@id": "way/269714014",
+        "addr:city": "Timișoara",
+        "addr:housenumber": "52",
+        "addr:postcode": "300562",
+        "addr:postcode:source": "Date de la Poșta Română, publicate sub Licența pentru Guvernare Deschisă v1.0 la http://date.gov.ro/organization/posta-romana",
+        "addr:street": "Strada Ștefan cel Mare",
+        "amenity": "hospital",
+        "building": "yes",
+        "healthcare": "hospital",
+        "name": "Policlinica Sănătatea",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2514168,
+          45.7513348
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/428627454",
+      "properties": {
+        "@id": "way/428627454",
+        "addr:city": "Timișoara",
+        "addr:housenumber": "13",
+        "addr:postcode": "300310",
+        "addr:street": "Strada Gheorghe Adam",
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "Spitalul Clinic de Boli Infecțioase și Pneumoftiziologie Dr. Victor Babeș",
+        "operator": "Ministerului Sănătății",
+        "website": "http://www.spitalul-vbabes-tm.ro/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2591209,
+          45.7680853
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/428633670",
+      "properties": {
+        "@id": "way/428633670",
+        "addr:city": "Timișoara",
+        "addr:housenumber": "13A",
+        "addr:postcode": "300310",
+        "addr:street": "Strada Gheorghe Adam",
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "Institutul de Boli Cardiovasculare",
+        "operator": "Ministerul Sănătății",
+        "website": "https://www.cardiologie.ro/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2589768,
+          45.7691679
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/451710136",
+      "properties": {
+        "@id": "way/451710136",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Clinica de Psihiatrie și Neurologie Pediatrică",
+        "operator": "Spitalul Clinic de Urgență pentru Copii Louis Țurcanu",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2206282,
+          45.7407283
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/464500792",
+      "properties": {
+        "@id": "way/464500792",
+        "addr:city": "Timișoara",
+        "addr:housenumber": "13-15",
+        "addr:postcode": "300173",
+        "addr:postcode:source": "Date de la Poșta Română, publicate sub Licența pentru Guvernare Deschisă v1.0 la http://date.gov.ro/organization/posta-romana",
+        "addr:street": "Splaiul Tudor Vladimirescu",
+        "alt_name": "Spital CFR Timisoara",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general;ophthalmology;surgery;internal;emergency;neurology;psychiatry;otolaryngology",
+        "name": "Spitalul Clinic Căi Ferate",
+        "phone": "+40 256 493 088",
+        "website": "https://www.spitalcftm.ro/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2184882,
+          45.7493272
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/464503387",
+      "properties": {
+        "@id": "way/464503387",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Clinica Universitară de Obstetrică Ginecologie Bega",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2294817,
+          45.7439005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/472299660",
+      "properties": {
+        "@id": "way/472299660",
+        "amenity": "fire_station",
+        "building": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2526196,
+          45.7544707
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/472339669",
+      "properties": {
+        "@id": "way/472339669",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2202692,
+          45.7539629
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/571303380",
+      "properties": {
+        "@id": "way/571303380",
+        "amenity": "fire_station",
+        "building": "yes",
+        "name": "Sediul de Pompierii al Voluntarilor din Giarmata",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.316114,
+          45.8400718
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/605189183",
+      "properties": {
+        "@id": "way/605189183",
+        "addr:city": "Timișoara",
+        "addr:housenumber": "1",
+        "addr:street": "Strada Teiului",
+        "amenity": "hospital",
+        "building": "yes",
+        "check_date": "2024-05-16",
+        "healthcare": "hospital",
+        "name": "Secția de recuperare pediatrică",
+        "operator": "Spitalul Clinic de Urgența pentru Copii Louis Țurcanu",
+        "roof:colour": "#96989e",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2165467,
+          45.7619211
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/926894538",
+      "properties": {
+        "@id": "way/926894538",
+        "amenity": "fire_station",
+        "barrier": "fence",
+        "name": "Serviciul pregătire pentru Intervenție și Reziliența Comunităților (SPIRC)",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2343386,
+          45.7155963
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1035354361",
+      "properties": {
+        "@id": "way/1035354361",
+        "amenity": "fire_station",
+        "building": "yes",
+        "name": "Pompieri Șag",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.1648568,
+          45.6525517
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1057222334",
+      "properties": {
+        "@id": "way/1057222334",
+        "amenity": "hospital",
+        "building": "hospital",
+        "healthcare": "hospital",
+        "name": "Spitalul Medici's",
+        "operator": "MedLife",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2237259,
+          45.7404571
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1069687471",
+      "properties": {
+        "@id": "way/1069687471",
+        "emergency": "ambulance_station",
+        "name": "Serviciul de ambulanță Timiș Stația 3 Nord",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2211395,
+          45.7828382
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1227378285",
+      "properties": {
+        "@id": "way/1227378285",
+        "amenity": "hospital",
+        "email": "receptie@spitalpremiere.ro",
+        "healthcare": "hospital",
+        "healthcare:speciality": "paediatrics;gynaecology;maternity;surgery",
+        "name": "Spital Premiere",
+        "operator": "Regina Maria",
+        "phone": "+40 356 900",
+        "website": "https://www.spitalpremiere.ro/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2192955,
+          45.7792232
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1537657799",
+      "properties": {
+        "@id": "way/1537657799",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Institutul de Medicină Legală",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.1883444,
+          45.7546481
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1537770685",
+      "properties": {
+        "@id": "way/1537770685",
+        "amenity": "fire_station",
+        "name": "Detașamentul 2 Pompieri",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.210396,
+          45.7407157
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1539168405",
+      "properties": {
+        "@id": "way/1539168405",
+        "emergency": "ambulance_station",
+        "name": "Serviciul Județean de Ambulanță Timiș",
+        "website": "https://www.ambulantatimis.ro/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2405279,
+          45.7358148
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2992825756",
+      "properties": {
+        "@id": "node/2992825756",
+        "addr:city": "Timișoara",
+        "addr:housenumber": "14",
+        "addr:postcode": "300681",
+        "addr:postcode:source": "Date de la Poșta Română, publicate sub Licența pentru Guvernare Deschisă v1.0 la http://date.gov.ro/organization/posta-romana",
+        "addr:street": "Strada Teiului",
+        "amenity": "hospital",
+        "check_date": "2025-10-23",
+        "emergency": "no",
+        "healthcare": "hospital",
+        "name": "Cabinet Dr. Giurgiu Daniela"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2209739,
+          45.7646351
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13578087129",
+      "properties": {
+        "@id": "node/13578087129",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Clinica Synevo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.251369,
+          45.7637235
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13578087130",
+      "properties": {
+        "@id": "node/13578087130",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Centrul medical Sfantul Stefan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2511885,
+          45.7636697
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13578087131",
+      "properties": {
+        "@id": "node/13578087131",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Clinica Helpsan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2515821,
+          45.7637591
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13946434401",
+      "properties": {
+        "@id": "node/13946434401",
+        "addr:housenumber": "24",
+        "addr:street": "Strada Ofcea",
+        "amenity": "hospital",
+        "check_date": "2026-06-17",
+        "check_date:opening_hours": "2026-06-17",
+        "email": "sectie.dermatologie@smtm.ro",
+        "healthcare": "hospital",
+        "level": "0",
+        "name": "Clinica de Dermato-venerologie Timisoara - Policlinica nr. 3",
+        "opening_hours": "Mo 10:00-18:00; Tu 10:00-12:00; Th 01:00-18:00; Fr 12:00-14:00",
+        "phone": "+40784841356",
+        "website": "https://www.spitalul-municipal-timisoara.ro/sectii/sectii-clinice/clinica-de-dermato-venerologie"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2416272,
+          45.7516946
+        ]
+      }
+    }
+  ]
+}

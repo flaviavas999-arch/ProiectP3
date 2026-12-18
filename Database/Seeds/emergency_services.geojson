@@ -1,0 +1,306 @@
+{
+  "type": "FeatureCollection",
+  "name": "emergency_services",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2254594,
+          45.7569039
+        ]
+      },
+      "properties": {
+        "osm_id": "relation/1404199",
+        "name": "Spitalul Militar de Urgență Dr. Victor Popescu",
+        "category": "HOSPITAL",
+        "address": "Strada Gheorghe Lazăr",
+        "house_number": "7",
+        "city": "Timișoara",
+        "postcode": "300079",
+        "operator": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2420337,
+          45.7367742
+        ]
+      },
+      "properties": {
+        "osm_id": "way/24565502",
+        "name": "Spitalul Clinic Județean de Urgență Pius Brînzeu",
+        "category": "HOSPITAL",
+        "address": "Bulevardul Dr. Iosif Bulbucă (Liviu Rebreanu)",
+        "house_number": "156",
+        "city": "Timișoara",
+        "postcode": "300723",
+        "operator": "Spitalul Clinic Județean de Urgență Pius Brînzeu"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2437497,
+          45.7634561
+        ]
+      },
+      "properties": {
+        "osm_id": "way/110579924",
+        "name": "Pompierii Militari",
+        "category": "ISU",
+        "address": "Strada Înfrățirii",
+        "house_number": "13",
+        "city": "Timișoara",
+        "postcode": "300126",
+        "operator": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2221046,
+          45.7536389
+        ]
+      },
+      "properties": {
+        "osm_id": "way/194916509",
+        "name": "Spitalul Clinic de Urgență pentru Copii Louis Țurcanu",
+        "category": "HOSPITAL",
+        "address": null,
+        "house_number": null,
+        "city": null,
+        "postcode": null,
+        "operator": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2216312,
+          45.7543236
+        ]
+      },
+      "properties": {
+        "osm_id": "way/194942654",
+        "name": "Clinica de Chirurgie și Ortopedie Pediatrică Dr. Trestianu Viorel",
+        "category": "HOSPITAL",
+        "address": null,
+        "house_number": null,
+        "city": null,
+        "postcode": null,
+        "operator": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2265615,
+          45.7594693
+        ]
+      },
+      "properties": {
+        "osm_id": "way/195274060",
+        "name": "Spitalul Municipal Clinicile Noi",
+        "category": "HOSPITAL",
+        "address": null,
+        "house_number": null,
+        "city": null,
+        "postcode": null,
+        "operator": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2591209,
+          45.7680853
+        ]
+      },
+      "properties": {
+        "osm_id": "way/428627454",
+        "name": "Spitalul Clinic de Boli Infecțioase și Pneumoftiziologie Dr. Victor Babeș",
+        "category": "HOSPITAL",
+        "address": "Strada Gheorghe Adam",
+        "house_number": "13",
+        "city": "Timișoara",
+        "postcode": "300310",
+        "operator": "Ministerului Sănătății"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2589768,
+          45.7691679
+        ]
+      },
+      "properties": {
+        "osm_id": "way/428633670",
+        "name": "Institutul de Boli Cardiovasculare",
+        "category": "HOSPITAL",
+        "address": "Strada Gheorghe Adam",
+        "house_number": "13A",
+        "city": "Timișoara",
+        "postcode": "300310",
+        "operator": "Ministerul Sănătății"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2526196,
+          45.7544707
+        ]
+      },
+      "properties": {
+        "osm_id": "way/472299660",
+        "name": "Unnamed",
+        "category": "ISU",
+        "address": null,
+        "house_number": null,
+        "city": null,
+        "postcode": null,
+        "operator": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.316114,
+          45.8400718
+        ]
+      },
+      "properties": {
+        "osm_id": "way/571303380",
+        "name": "Sediul de Pompierii al Voluntarilor din Giarmata",
+        "category": "ISU",
+        "address": null,
+        "house_number": null,
+        "city": null,
+        "postcode": null,
+        "operator": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2343386,
+          45.7155963
+        ]
+      },
+      "properties": {
+        "osm_id": "way/926894538",
+        "name": "Serviciul pregătire pentru Intervenție și Reziliența Comunităților (SPIRC)",
+        "category": "ISU",
+        "address": null,
+        "house_number": null,
+        "city": null,
+        "postcode": null,
+        "operator": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.1648568,
+          45.6525517
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1035354361",
+        "name": "Pompieri Șag",
+        "category": "ISU",
+        "address": null,
+        "house_number": null,
+        "city": null,
+        "postcode": null,
+        "operator": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2211395,
+          45.7828382
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1069687471",
+        "name": "Serviciul de ambulanță Timiș Stația 3 Nord",
+        "category": "SAJ",
+        "address": null,
+        "house_number": null,
+        "city": null,
+        "postcode": null,
+        "operator": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.210396,
+          45.7407157
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1537770685",
+        "name": "Detașamentul 2 Pompieri",
+        "category": "ISU",
+        "address": null,
+        "house_number": null,
+        "city": null,
+        "postcode": null,
+        "operator": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2405279,
+          45.7358148
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1539168405",
+        "name": "Serviciul Județean de Ambulanță Timiș",
+        "category": "SAJ",
+        "address": null,
+        "house_number": null,
+        "city": null,
+        "postcode": null,
+        "operator": null
+      }
+    }
+  ]
+}
