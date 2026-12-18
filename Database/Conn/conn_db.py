@@ -8,7 +8,7 @@ DB_CONFIG = {
     "port": 5432,
     "dbname": "crissis_route_manager",
     "user": "postgres",
-    "password": "1170"
+    "password": "****"
 }
 
 
